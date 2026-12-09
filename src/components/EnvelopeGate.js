@@ -19,7 +19,7 @@ const TIMELINE = [
   [4, 4300],
 ];
 
-export default function EnvelopeGate({ onBurst, onDone }) {
+export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates }) {
   const [stage, setStage] = useState(0);
   const timers = useRef([]);
 
@@ -89,7 +89,7 @@ export default function EnvelopeGate({ onBurst, onDone }) {
               }
               transition={stage >= 3 ? { duration: 1.6, ease: SMOOTH } : { duration: 1.5, ease: SMOOTH }}
             >
-              <InviteCard />
+              <InviteCard dates={dates} />
             </motion.div>
 
             {/* front pocket */}
@@ -172,7 +172,7 @@ export default function EnvelopeGate({ onBurst, onDone }) {
 }
 
 /* The little invitation card that comes out of the envelope */
-function InviteCard() {
+function InviteCard({ dates }) {
   return (
     <div
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-md text-center"
@@ -191,7 +191,7 @@ function InviteCard() {
       </span>
       <span className="mt-[2%] h-px w-1/3 bg-gradient-to-r from-transparent via-[#c9a24a] to-transparent" />
       <span className="mt-[3%] font-display text-[clamp(6px,1.6vw,9px)] uppercase tracking-[0.3em] text-[#9a6b1e]">
-        {COUPLE.dates}
+        {dates}
       </span>
       <span className="mt-[1.5%] font-serif text-[clamp(8px,2vw,12px)] italic text-maroon/70">Multan</span>
     </div>

@@ -1,5 +1,17 @@
 export const EVENTS = [
   {
+    name: "Mehndi",
+    icon: "bloom",
+    tagline: "An evening of colour, henna & song",
+    dateNum: "15",
+    dateLabel: "Friday · 15 Jan 2027",
+    day: "Friday, 15 January 2027",
+    time: "7:00 PM – 10:00 PM",
+    venue: "Al-Noor Hotel, Multan",
+    maps: "https://maps.app.goo.gl/ocF1jaRxuvLMP66E7",
+    ics: { title: "Mehndi", start: "2027-01-15T19:00:00", end: "2027-01-15T22:00:00", location: "Al-Noor Hotel, Multan" },
+  },
+  {
     name: "Barat",
     icon: "rings",
     tagline: "The grand wedding celebration",
@@ -10,5 +22,17 @@ export const EVENTS = [
     venue: "CFC, Multan",
     maps: "https://maps.app.goo.gl/i7hQ4L9bnamcnJpe6",
     ics: { title: "Barat", start: "2027-01-16T19:00:00", end: "2027-01-16T22:00:00", location: "CFC, Multan" },
+  },
+  {
+    name: "Walima",
+    icon: "crescent",
+    tagline: "A feast to celebrate our union",
+    dateNum: "17",
+    dateLabel: "Sunday · 17 Jan 2027",
+    day: "Sunday, 17 January 2027",
+    time: "7:00 PM – 10:00 PM",
+    venue: "Veranda Noir by Ideal, Multan",
+    maps: "https://maps.app.goo.gl/wYzFjoF5u8YWve498",
+    ics: { title: "Walima", start: "2027-01-17T19:00:00", end: "2027-01-17T22:00:00", location: "Veranda Noir by Ideal, Multan" },
   },
 ];

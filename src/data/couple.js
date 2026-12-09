@@ -8,5 +8,5 @@ export const COUPLE = {
   groomShort: "Shahzaib",
   brideShort: "Farda",
   monogram: "S&F",
-  dates: "16 January 2027",
+  dates: "15 · 16 · 17 January 2027",
 };

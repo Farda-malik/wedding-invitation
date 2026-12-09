@@ -6,10 +6,10 @@ import Reveal from "./Reveal";
 import LottieArt from "./LottieArt";
 import bloom from "@/lottie/rose-bloom.json";
 
-const TARGET = new Date("2027-01-16T19:00:00+05:00").getTime();
+const DEFAULT_TARGET = new Date("2027-01-15T19:00:00+05:00").getTime();
 
-function diffParts() {
-  let diff = TARGET - Date.now();
+function diffParts(target) {
+  let diff = target - Date.now();
   if (diff <= 0) return null;
   const d = Math.floor(diff / 86400000); diff -= d * 86400000;
   const h = Math.floor(diff / 3600000); diff -= h * 3600000;
@@ -40,16 +40,20 @@ function Num({ value }) {
   );
 }
 
-export default function Countdown() {
+export default function Countdown({
+  target = DEFAULT_TARGET,
+  title = "Counting down to the celebrations",
+  sub = "Beginning 15 January 2027",
+}) {
   const [t, setT] = useState(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    setT(diffParts());
-    const iv = setInterval(() => setT(diffParts()), 1000);
+    setT(diffParts(target));
+    const iv = setInterval(() => setT(diffParts(target)), 1000);
     return () => clearInterval(iv);
-  }, []);
+  }, [target]);
 
   const units = t ? [{ n: t.d, l: "Days" }, { n: t.h, l: "Hours" }, { n: t.m, l: "Minutes" }, { n: t.s, l: "Seconds" }] : [];
 
@@ -58,10 +62,10 @@ export default function Countdown() {
       <div className="mx-auto flex max-w-2xl flex-col items-center">
         <LottieArt data={bloom} className="h-28 w-28" speed={0.8} />
         <Reveal>
-          <p className="mt-6 font-display text-xs uppercase tracking-[0.4em] text-gold-soft">Counting down to the celebrations</p>
+          <p className="mt-6 font-display text-xs uppercase tracking-[0.4em] text-gold-soft">{title}</p>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mt-3 font-serif text-lg italic text-cream/80">Beginning 16 January 2027</p>
+          <p className="mt-3 font-serif text-lg italic text-cream/80">{sub}</p>
         </Reveal>
 
         {mounted && t && (

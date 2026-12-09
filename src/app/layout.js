@@ -14,10 +14,18 @@ import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/amiri-quran/arabic-400.css";
 import "./globals.css";
 
+import { SITE_URL, neutralMetadata } from "@/data/invites";
+
+/* Site-wide defaults (neutral — no events). Each invitation page sets its own
+   title, description and WhatsApp preview image on top of these. */
 export const metadata = {
-  title: "Shahzaib & Farda — Wedding Invitation",
-  description:
-    "You are cordially invited to the wedding celebrations of Shahzaib Ijaz & Farda Malik — Mehndi, Barat & Walima, January 2027, Multan.",
+  // absolute URLs are needed for link previews (WhatsApp, Facebook, iMessage…)
+  metadataBase: new URL(SITE_URL),
+  ...neutralMetadata,
+  applicationName: "Shahzaib & Farda",
+  appleWebApp: { title: "Shahzaib & Farda", statusBarStyle: "black-translucent" },
+  // a private family invite — keep it out of search engines
+  robots: { index: false, follow: false },
 };
 
 export const viewport = {
