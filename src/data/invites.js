@@ -14,7 +14,7 @@ import { EVENTS } from "./events";
    ───────────────────────────────────────────────────────────── */
 export const INVITES = {
   pzqdtktpxv: { group: "Family", events: ["Mehndi", "Barat", "Walima"] },
-  "96pkev9qc9": { group: "Relatives", events: ["Mehndi", "Barat"] },
+  "96pkev9qc9": { group: "Relatives", events: ["Barat"] },
   "6k7k9gxtbq": { group: "Colleagues", events: ["Walima"] },
 };
 
