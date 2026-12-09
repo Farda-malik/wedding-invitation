@@ -65,7 +65,7 @@ export function inviteMetadata(code) {
   const only = inv.events.length === 1;
   return previewMeta({
     title: only ? `Shahzaib & Farda — ${inv.events[0].name} Invitation` : "Shahzaib & Farda — Wedding Invitation",
-    description: `Mr. & Mrs. Ijaz Hussain invite you to the ${only ? inv.events[0].name + " of" : "wedding of"} Shahzaib Ijaz & Farda Malik · ${inv.shareSummary}`,
+    description: `Mr. & Mrs. Hanif invite you to the ${only ? inv.events[0].name + " of" : "wedding of"} Shahzaib Ijaz & Farda Malik · ${inv.shareSummary}`,
     path: invitePath(code),
     image: ogImageFor(code),
     alt: `Invitation of Shahzaib Ijaz & Farda Malik — ${inv.shareSummary}`,
