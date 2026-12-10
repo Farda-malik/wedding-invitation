@@ -85,3 +85,10 @@ html.lenis body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* tsParticles confetti adds a full-screen canvas — it must never block taps */
+#confetti,
+#confetti canvas,
+[id^="tsparticles"] canvas {
+  pointer-events: none !important;
+}
