@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { WaxSeal } from "./Ornaments";
 import { FlourishCorner } from "./Flourish";
 import { COUPLE } from "@/data/couple";
+import LottieArt from "./LottieArt";
+import bouquet from "@/lottie/bouquet.json";
 
 const EASE = [0.22, 1, 0.36, 1];
 const SMOOTH = [0.65, 0, 0.35, 1];
@@ -19,7 +21,7 @@ const TIMELINE = [
   [4, 4300],
 ];
 
-export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates }) {
+export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates, ready = true }) {
   const [stage, setStage] = useState(0);
   const timers = useRef([]);
 
@@ -49,8 +51,19 @@ export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates }) 
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: EASE }}
         >
-          <FlourishCorner position="tl" />
-          <FlourishCorner position="br" />
+          <FlourishCorner position="tl" active={ready} />
+          <FlourishCorner position="br" active={ready} />
+
+          {/* rose bouquet blooming above the envelope */}
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-[2] w-[min(78vw,380px)]"
+            style={{ aspectRatio: `${bouquet.w} / ${bouquet.h}`, x: "-50%", y: "calc(-90% - min(27.6vw, 151px))" }}
+            animate={{ opacity: stage >= 1 ? 0 : 1, scale: stage >= 1 ? 0.92 : 1 }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <LottieArt data={bouquet} loop={false} active={ready} className="h-full w-full" />
+          </motion.div>
 
           <motion.div
             role="button"

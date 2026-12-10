@@ -4,11 +4,14 @@ import { useEffect, useRef } from "react";
 
 /* lottie-web player.
    - `data` is the imported Lottie JSON (bundled, no network fetch).
-   - Starts only when scrolled into view.
+   - Starts only when scrolled into view (and when `active` is true).
    - If the file has "intro" + "loop" markers, plays the intro once,
-     then loops only the idle segment — so draw-in never repeats. */
-export default function LottieArt({ data, className = "", style, speed = 1, active = true }) {
+     then loops only the idle segment — so draw-in never repeats.
+   - `loop={false}` plays once and holds the last frame; `onComplete` fires at the end. */
+export default function LottieArt({ data, className = "", style, speed = 1, active = true, loop = true, onComplete }) {
   const box = useRef(null);
+  const done = useRef(onComplete);
+  done.current = onComplete;
 
   useEffect(() => {
     let anim;
@@ -26,7 +29,7 @@ export default function LottieArt({ data, className = "", style, speed = 1, acti
       anim = lottie.loadAnimation({
         container: box.current,
         renderer: "svg",
-        loop: !hasSegments,
+        loop: hasSegments ? false : loop,
         autoplay: false,
         animationData: data,
         rendererSettings: { preserveAspectRatio: "xMidYMid meet", progressiveLoad: true },
@@ -34,11 +37,14 @@ export default function LottieArt({ data, className = "", style, speed = 1, acti
       anim.setSpeed(speed);
 
       const start = () => {
-        if (!hasSegments) return anim.play();
-        const { loop } = markers;
+        if (!hasSegments) {
+          if (!loop) anim.addEventListener("complete", () => done.current?.());
+          return anim.play();
+        }
+        const { loop: seg } = markers;
         anim.addEventListener("complete", () => {
           anim.loop = true;
-          anim.playSegments([loop.tm, loop.tm + loop.dr], true);
+          anim.playSegments([seg.tm, seg.tm + seg.dr], true);
         });
         anim.playSegments([0, markers.intro.dr], true);
       };
@@ -60,7 +66,7 @@ export default function LottieArt({ data, className = "", style, speed = 1, acti
       io?.disconnect();
       anim?.destroy();
     };
-  }, [data, speed, active]);
+  }, [data, speed, active, loop]);
 
   return <div ref={box} className={className} style={style} aria-hidden="true" />;
 }
