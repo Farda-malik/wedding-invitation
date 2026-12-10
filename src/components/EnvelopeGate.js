@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { WaxSeal } from "./Ornaments";
 import { FlourishCorner } from "./Flourish";
 import { COUPLE } from "@/data/couple";
-import LottieArt from "./LottieArt";
-import bouquet from "@/lottie/bouquet.json";
 
 const EASE = [0.22, 1, 0.36, 1];
 const SMOOTH = [0.65, 0, 0.35, 1];
@@ -21,7 +19,7 @@ const TIMELINE = [
   [4, 4300],
 ];
 
-export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates, ready = true }) {
+export default function EnvelopeGate({ onBurst, onDone, ready = true }) {
   const [stage, setStage] = useState(0);
   const timers = useRef([]);
 
@@ -54,16 +52,6 @@ export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates, re
           <FlourishCorner position="tl" active={ready} />
           <FlourishCorner position="br" active={ready} />
 
-          {/* rose bouquet blooming above the envelope */}
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 z-[2] w-[min(78vw,380px)]"
-            style={{ aspectRatio: `${bouquet.w} / ${bouquet.h}`, x: "-50%", y: "calc(-90% - min(27.6vw, 151px))" }}
-            animate={{ opacity: stage >= 1 ? 0 : 1, scale: stage >= 1 ? 0.92 : 1 }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            <LottieArt data={bouquet} loop={false} active={ready} className="h-full w-full" />
-          </motion.div>
 
           <motion.div
             role="button"
@@ -102,7 +90,7 @@ export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates, re
               }
               transition={stage >= 3 ? { duration: 1.6, ease: SMOOTH } : { duration: 1.5, ease: SMOOTH }}
             >
-              <InviteCard dates={dates} />
+              <InviteCard />
             </motion.div>
 
             {/* front pocket */}
@@ -185,7 +173,7 @@ export default function EnvelopeGate({ onBurst, onDone, dates = COUPLE.dates, re
 }
 
 /* The little invitation card that comes out of the envelope */
-function InviteCard({ dates }) {
+function InviteCard() {
   return (
     <div
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-md text-center"
@@ -204,7 +192,7 @@ function InviteCard({ dates }) {
       </span>
       <span className="mt-[2%] h-px w-1/3 bg-gradient-to-r from-transparent via-[#c9a24a] to-transparent" />
       <span className="mt-[3%] font-display text-[clamp(6px,1.6vw,9px)] uppercase tracking-[0.3em] text-[#9a6b1e]">
-        {dates}
+        You are cordially invited
       </span>
       <span className="mt-[1.5%] font-serif text-[clamp(8px,2vw,12px)] italic text-maroon/70">Multan</span>
     </div>

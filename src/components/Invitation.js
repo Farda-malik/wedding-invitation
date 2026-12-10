@@ -30,7 +30,7 @@ export default function Invitation({ invite }) {
   return (
     <SmoothScroll>
       <Preloader onDone={() => setLoaded(true)} />
-      <EnvelopeGate dates={invite.datesLine} ready={loaded} onBurst={envelopeBurst} onDone={() => setOpened(true)} />
+      <EnvelopeGate ready={loaded} onBurst={envelopeBurst} onDone={() => setOpened(true)} />
       {opened && <ParticleField />}
       {opened && <TapSparkles />}
       <main className="relative z-[3]">
