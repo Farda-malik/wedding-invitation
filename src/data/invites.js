@@ -16,7 +16,6 @@ export const INVITES = {
   pzqdtktpxv: { group: "All three events", events: ["Mehndi", "Barat", "Walima"] },
   "2a9n3p8fkq": { group: "Mehndi & Barat", events: ["Mehndi", "Barat"] },
   "96pkev9qc9": { group: "Barat only", events: ["Barat"] },
-  "6k7k9gxtbq": { group: "Walima only", events: ["Walima"] },
 };
 
 export const SITE_URL = "https://farda-wedding-invitation.vercel.app";
